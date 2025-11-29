@@ -125,7 +125,9 @@ function areaToSquares(squareFeet) {
   if (typeof squareFeet !== 'number' || squareFeet < 0) {
     throw new Error('Square feet must be a non-negative number');
   }
-  return Math.round(squareFeet / 100 * 100) / 100;
+  // Convert to squares and round to 2 decimal places
+  const squares = squareFeet / 100;
+  return Math.round(squares * 100) / 100;
 }
 
 module.exports = {
